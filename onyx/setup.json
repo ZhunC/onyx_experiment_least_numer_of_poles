@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "goal": "Identify parsimonious stable discrete-time LTI models (poles in the open unit disk) from noisy, incomplete impulse-response data by combinatorially minimizing the number of atoms used, exploring SVM-dual support-atom and number-theoretic (Mahler measure / algebraic integer) pole-selection strategies against atomic-norm baselines",
+  "projectPath": "",
+  "scope": {
+    "editable": [
+      "solver/"
+    ],
+    "protected": [
+      "onyx/setup.json",
+      "onyx/validation.json",
+      "onyx/onyx.md",
+      "onyx/tools/",
+      "benchmark/",
+      "*.pdf"
+    ]
+  },
+  "metric": {
+    "name": "score",
+    "unit": "order+lambda*NMSE",
+    "direction": "minimize"
+  },
+  "resources": {},
+  "tools": {
+    "evaluation.run": {
+      "description": "Run the canonical metric evaluation.",
+      "command": "bash",
+      "args": [
+        "onyx/tools/evaluation/run.sh"
+      ],
+      "shell": false,
+      "cwd": "project",
+      "env": {},
+      "resources": [],
+      "timeoutSeconds": 600,
+      "leaseTimeoutSeconds": 120,
+      "outputLimitBytes": 4000,
+      "fingerprintPaths": [
+        "onyx/tools/evaluation",
+        "onyx/tools/evaluate.py",
+        "benchmark/data.json"
+      ]
+    }
+  },
+  "workflow": [
+    {
+      "id": "edit",
+      "agent": "Make one scoped code change, commit it, then resume.",
+      "optional": false
+    },
+    {
+      "id": "evaluate",
+      "run": "evaluation.run",
+      "metric": true,
+      "optional": false
+    }
+  ]
+}

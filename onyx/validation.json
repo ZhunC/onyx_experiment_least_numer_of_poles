@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "setupHash": "sha256:66cec427063bceeca31a22149b125b8f829a7b1d2a0f788462b1c819bc27cfb6",
+  "generatedAt": "2026-08-12T12:28:32.930Z",
+  "checks": [
+    {
+      "id": "setup_schema",
+      "status": "passed",
+      "message": "onyx/setup.json matches the setup schema.",
+      "evidence": {}
+    },
+    {
+      "id": "project_path",
+      "status": "passed",
+      "message": "setup projectPath matches.",
+      "evidence": {}
+    },
+    {
+      "id": "research_spec",
+      "status": "passed",
+      "message": "onyx/onyx.md contains research spec context.",
+      "evidence": {}
+    },
+    {
+      "id": "metric_capture",
+      "status": "passed",
+      "message": "Step evaluate captures score.",
+      "evidence": {}
+    },
+    {
+      "id": "metric_tool_readiness",
+      "status": "passed",
+      "message": "Metric tool evaluation.run emitted primary METRIC score=30.571032057370992.",
+      "evidence": {
+        "toolId": "evaluation.run",
+        "exitCode": 0,
+        "timedOut": false,
+        "primaryMetric": {
+          "name": "score",
+          "value": 30.571032057370992
+        },
+        "secondaryMetricNames": [],
+        "outputSummary": "METRIC score=30.571032057370992\n--- stderr ---\norder=8 nmse=2.821379 true_order=4",
+        "checkedAt": "2026-08-12T12:28:32.928Z",
+        "error": null
+      }
+    },
+    {
+      "id": "path_onyx_setup_json",
+      "status": "passed",
+      "message": "onyx/setup.json exists.",
+      "evidence": {}
+    },
+    {
+      "id": "path_onyx_onyx_md",
+      "status": "passed",
+      "message": "onyx/onyx.md exists.",
+      "evidence": {}
+    },
+    {
+      "id": "path_onyx_tools",
+      "status": "passed",
+      "message": "onyx/tools/ exists.",
+      "evidence": {}
+    },
+    {
+      "id": "path_onyx_tools_evaluation_run_sh",
+      "status": "passed",
+      "message": "onyx/tools/evaluation/run.sh exists.",
+      "evidence": {}
+    }
+  ],
+  "summary": "Setup checks passed."
+}
